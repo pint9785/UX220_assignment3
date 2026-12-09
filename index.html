@@ -571,20 +571,90 @@ welcome to my portfolio :)<br>
 
 		
 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caro Designs</title>
+<!-- Anton is a tall, ultra-condensed display face close to the one in your screenshot -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --speed: 14s;           /* lower = faster */
+    --gap: 0.5em;           /* space between repeats */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    padding: 2.5vw 3vw;
+  }
+
+  .marquee {
+    overflow: hidden;
+    width: 100%;
+    color: var(--fg);
+    font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
+    font-size: clamp(5rem, 24vw, 22rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: scroll var(--speed) linear infinite;
+  }
+
+  .track span {
+    padding-right: var(--gap);
+    transform: scaleY(1.25);          /* stretches the letters taller, like the original */
+    transform-origin: center;
+    display: inline-block;
+  }
+
+  /* Track holds two identical copies, so moving by -50% loops seamlessly */
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .marquee:hover .track { animation-play-state: paused; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="marquee" aria-label="Caro Designs">
+    <div class="track" aria-hidden="true">
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <!-- second half: identical copy for the seamless loop -->
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+    </div>
+  </div>
 
 
-<marquee-set friction="0" pointer-interaction="false" speed="-16" vertical-height="100"><marquee-inner slot="contents"><div style="text-align: center"><h2 style="color: rgb(255, 255, 255); --font-scale: 0.58; line-height: 0.65;">
- &nbsp;
-CARO DESIGNS &nbsp; &nbsp;CARO DESIGNS &nbsp; &nbsp;CARO DESIGNS </h2></div></marquee-inner><marquee-inner slot="contents-clone"><div style="text-align: center"><h2 style="color: rgb(255, 255, 255); --font-scale: 0.58; line-height: 0.65;">
- &nbsp;
-CARO DESIGNS &nbsp; &nbsp;CARO DESIGNS &nbsp; &nbsp;CARO DESIGNS </h2></div></marquee-inner></marquee-set> 
 
 	
+</body> 
 
-
-
-
-
+</html> 
 
 
 
