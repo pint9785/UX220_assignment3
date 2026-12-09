@@ -1,86 +1,170 @@
+Portfolio
+ · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caro Designs</title>
+<title>carodesigns</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
-
-  @font-face {
-    font-family: "Gravity Variable";
-    src: url("fonts/GravityVariable.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --speed: 14s;
+    --pad: 3vw;
   }
-  @font-face {
-    font-family: "Diatype Variable";
-    src: url("fonts/DiatypeVariable.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 300;
+    padding: 2.5vw var(--pad) var(--pad);
   }
-  :root { --bg:#000; --fg:#fff; --speed:14s; --pad:3vw; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { background:var(--bg); }
-  body { background:var(--bg); color:var(--fg); font-family:"Diatype Variable","Space Grotesk","Helvetica Neue",Arial,sans-serif; font-weight:300; padding:var(--pad); }
-
-  /* Moving title */
-  .marquee { overflow:hidden; font-family:"Gravity Variable","Anton","Impact",sans-serif; font-size:clamp(5rem,24vw,22rem); line-height:.9; text-transform:uppercase; letter-spacing:-.02em; white-space:nowrap; user-select:none; }
-  .track { display:flex; width:max-content; animation:scroll var(--speed) linear infinite; }
-  .track span { display:inline-block; padding-right:.5em; transform:scaleY(1.25); }
-  @keyframes scroll { to { transform:translateX(-50%); } }
-  .marquee:hover .track { animation-play-state:paused; }
-
-  /* Intro row */
-  .intro { display:flex; justify-content:space-between; align-items:flex-start; gap:2rem; margin-top:.6rem; font-size:1.05rem; }
-  .info { list-style:none; text-align:right; line-height:2; }
-  .info li::before { content:"\21B3\00a0"; }
-  a { color:inherit; text-underline-offset:3px; }
-  a:hover { opacity:.6; }
-
-  /* Project grid */
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2.5vw; margin-top:5rem; }
-  .tile { display:block; aspect-ratio:1/1; position:relative; overflow:hidden; text-decoration:none; color:inherit; }
-  .tile img { width:100%; height:100%; object-fit:cover; display:block; }
-  .tile:focus-visible { outline:3px solid var(--fg); outline-offset:4px; }
-
-  /* Placeholder artwork (delete once you add real <img> tags) */
- .ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transition:transform .5s ease; } 
-
-<img src="thriftingrevolution.jpeg">
-  
- <img src="winniethepooh.jpeg" alt="winniethepooh"> 
-  
-<img src="smackd.jpeg" alt="smackd">
-  
-  @media (max-width:800px) {
-    .intro { flex-direction:column-reverse; }
-    .info { text-align:left; }
-    .grid { grid-template-columns:1fr; gap:1.5rem; margin-top:3rem; }
+ 
+  a { color: inherit; }
+ 
+  /* ---------- Moving title ---------- */
+  .marquee {
+    overflow: hidden;
+    font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
+    font-size: clamp(5rem, 24vw, 22rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    user-select: none;
   }
-  @media (prefers-reduced-motion:reduce) { .track { animation:none; } .tile:hover .ph { transform:none; } }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: scroll var(--speed) linear infinite;
+  }
+  .track span {
+    display: inline-block;
+    padding-right: 0.5em;
+    transform: scaleY(1.25);
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee:hover .track { animation-play-state: paused; }
+ 
+  /* ---------- Intro row ---------- */
+  .intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-top: 0.4rem;
+    margin-bottom: 4vw;
+  }
+  .welcome {
+    font-size: 1.15rem;
+  }
+  .info {
+    list-style: none;
+    text-align: right;
+    font-size: 1.25rem;
+    line-height: 1.9;
+    margin-top: 1.4rem;
+  }
+  .info li::before {
+    content: "\21B3";           /* ↳ arrow */
+    margin-right: 0.35em;
+  }
+ 
+  /* ---------- Project grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5vw;
+  }
+  .project {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #111;           /* shows until you add an image */
+    overflow: hidden;
+    display: block;
+  }
+  .project img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* hides the broken-image icon while src is empty */
+  .project img[src=""],
+  .project img:not([src]) { visibility: hidden; }
+ 
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .intro { flex-direction: column; }
+    .info { text-align: left; margin-top: 0; }
+    .grid { grid-template-columns: 1fr; gap: 4vw; }
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+  }
 </style>
 </head>
 <body>
-
-  <header>
-    <div class="marquee" aria-label="Caro Designs">
-      <div class="track" aria-hidden="true">
-        <span>Caro Designs</span><span>Caro Designs</span><span>Caro Designs</span><span>Caro Designs</span>
-        <span>Caro Designs</span><span>Caro Designs</span><span>Caro Designs</span><span>Caro Designs</span>
-      </div>
-    </div>
-
-    <div class="intro">
-      <p>welcome to my portfolio :)</p>
-      <ul class="info">
-        <li><a href="#">government name : Carolina Andrea Pinto</a></li>
-        <li>gmail; <a href="mailto:carolinapinto.gd@gmail.com">carolinapinto.gd@gmail.com</a></li>
-        <li>niagara based UX/UI / graphic designer</li>
-        <li>intsa; <a href="https://www.instagram.com/carodesign_" target="_blank" rel="noopener">carodesign_</a></li>
-      </ul>
+ 
+  <!-- Moving title -->
+  <header class="marquee" aria-label="Caro Designs">
+    <div class="track" aria-hidden="true">
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <!-- identical second half for a seamless loop -->
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
+      <span>Caro Designs</span>
     </div>
   </header>
-
+ 
+  <!-- Intro -->
+  <section class="intro">
+    <p class="welcome">welcome to my portfolio :)</p>
+ 
+    <ul class="info">
+      <li><a href="#">government name : Carolina Andrea Pinto</a></li>
+      <li>gmail; <a href="mailto:carolinapinto.gd@gmail.com">carolinapinto.gd@gmail.com</a></li>
+      <li>niagara based UX/UI / graphic designer</li>
+      <li>intsa; <a href="#" target="_blank" rel="noopener">carodesign_</a></li>
+    </ul>
+  </section>
+ 
+  <!-- Projects: add your image paths to each src. Copy a block to add more. -->
+  <main class="grid">
+ 
+    <a class="project" href="thriftingrevolution.jpeg" aria-label="Thrifting Revolution">
+      <img src="" alt="Thrifting Revolution">
+    </a>
+ 
+    <a class="project" href="winniethepooh.jpeg" aria-label="Winnie the Pooh book cover">
+      <img src="" alt="Winnie the Pooh book cover">
+    </a>
+ 
+    <a class="project" href="smackd.jpeg" aria-label="Smack'd bottle packaging">
+      <img src="" alt="Smack'd bottle packaging">
+    </a>
+ 
+  </main>
+ 
+</body>
+</html>
