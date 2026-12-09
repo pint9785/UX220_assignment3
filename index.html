@@ -84,7 +84,12 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 2.5vw;
   }
- 
+  .project {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #111;
+    overflow: hidden;
+    display: block;
   }
   .project img {
     position: absolute;
@@ -94,7 +99,6 @@
     object-fit: cover;
     display: block;
   }
-
  
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
@@ -140,19 +144,19 @@
     </ul>
   </section>
  
-  <!-- Projects: add your image paths to each src. Copy a block to add more. -->
+  <!-- Projects: image files must sit in the same folder as this HTML file -->
   <main class="grid">
  
     <a class="project" href="thriftingrevolution.jpeg" aria-label="Thrifting Revolution">
-      <img src="" alt="Thrifting Revolution">
+      <img src="thriftingrevolution.jpeg" alt="Thrifting Revolution">
     </a>
  
     <a class="project" href="winniethepooh.jpeg" aria-label="Winnie the Pooh book cover">
-      <img src="" alt="Winnie the Pooh book cover">
+      <img src="winniethepooh.jpeg" alt="Winnie the Pooh book cover">
     </a>
  
     <a class="project" href="smackd.jpeg" aria-label="Smack'd bottle packaging">
-      <img src="" alt="Smack'd bottle packaging">
+      <img src="smackd.jpeg" alt="Smack'd bottle packaging">
     </a>
  
   </main>
